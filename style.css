@@ -1,0 +1,229 @@
+/* Dark Theme inspired by FNCC Burma Brand */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans Myanmar', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    overflow-x: hidden;
+}
+
+.container {
+    text-align: center;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 3rem 2rem;
+    border-radius: 24px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 1s ease-out;
+}
+
+.logo {
+    width: 150px;
+    height: auto;
+    margin: 0 auto 2rem;
+    animation: float 6s ease-in-out infinite;
+}
+
+.logo img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(233, 69, 96, 0.3);
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(90deg, #fff, #e94560);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #a0a0a0;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Under Development Badge */
+/* Under Development Badge Construction Style */
+.maintenance-badge {
+    display: inline-block;
+    background: repeating-linear-gradient(45deg,
+            #f1c40f,
+            #f1c40f 10px,
+            #2c3e50 10px,
+            #2c3e50 20px);
+    color: #fff;
+    border: 2px solid #f39c12;
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    /* Slightly squared for construction look */
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0 #000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Adding a solid background for text readability */
+.maintenance-badge::before {
+    content: "Under Development";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    background: #2c3e50;
+    /* Dark background behind text */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    z-index: 1;
+}
+
+/* Ensure text stays on top */
+.maintenance-badge span {
+    position: relative;
+    z-index: 2;
+    color: #f1c40f;
+    /* Yellow text */
+}
+
+.description {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #d0d0d0;
+    margin-bottom: 3rem;
+}
+
+/* Visitor Counter Styles */
+.visitor-counter {
+    background: rgba(15, 52, 96, 0.6);
+    padding: 1rem 3rem;
+    border-radius: 16px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid rgba(76, 201, 240, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.visitor-counter:hover {
+    transform: translateY(-5px);
+    border-color: rgba(76, 201, 240, 0.6);
+}
+
+.visitor-counter .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.visitor-counter .count {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #4cc9f0;
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 0 10px rgba(76, 201, 240, 0.5);
+}
+
+.loading {
+    animation: blink 1.5s infinite;
+    font-size: 1rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(233, 69, 96, 0.4);
+    }
+
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(233, 69, 96, 0);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(233, 69, 96, 0);
+    }
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    .container {
+        padding: 2rem 1.5rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .maintenance-badge {
+        font-size: 0.85rem;
+        padding: 0.6rem 1.5rem;
+    }
+}
